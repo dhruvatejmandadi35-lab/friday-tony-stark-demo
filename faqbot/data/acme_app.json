@@ -1,0 +1,36 @@
+{
+  "business": "Acme App",
+  "greeting": "Hey! I'm the Acme assistant 👋 Ask me anything about the app.",
+  "faqs": [
+    {
+      "question": "How do I reset my password?",
+      "answer": "Open the app, tap Settings → Account → Reset Password. We'll email you a secure link. If it doesn't arrive in a few minutes, check your spam folder.",
+      "tags": ["password", "reset", "login", "account", "forgot"]
+    },
+    {
+      "question": "Is Acme App free to use?",
+      "answer": "Yes! Acme App is free with all core features. We also offer Acme Pro at $7/month for advanced analytics, unlimited projects, and priority support.",
+      "tags": ["price", "pricing", "free", "cost", "subscription", "pro", "plan"]
+    },
+    {
+      "question": "How do I cancel my subscription?",
+      "answer": "Go to Settings → Billing → Manage Plan → Cancel. Your Pro features stay active until the end of the current billing period, and you're never charged again after that.",
+      "tags": ["cancel", "subscription", "billing", "refund", "unsubscribe"]
+    },
+    {
+      "question": "Which platforms is Acme available on?",
+      "answer": "Acme App runs on iOS, Android, and the web at app.acme.com. Your data syncs automatically across every device.",
+      "tags": ["platform", "ios", "android", "web", "devices", "download"]
+    },
+    {
+      "question": "How do I contact support?",
+      "answer": "Email us at support@acme.com or use the in-app chat under Settings → Help. We typically reply within a few hours.",
+      "tags": ["support", "contact", "help", "email"]
+    },
+    {
+      "question": "Is my data secure?",
+      "answer": "Absolutely. All data is encrypted in transit and at rest, and we never sell your information. You can export or delete your data anytime from Settings → Privacy.",
+      "tags": ["security", "privacy", "data", "encryption", "safe"]
+    }
+  ]
+}
