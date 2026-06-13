@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ Genie — Demo</title>
+  <style>
+    :root { --accent: #5b6cff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #1a1a2e; background: linear-gradient(160deg, #f7f8fb, #eef0fb); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 64px 24px 120px; }
+    .tag { display: inline-block; background: #e7e9ff; color: var(--accent);
+      padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    h1 { font-size: 42px; margin: 16px 0 8px; line-height: 1.1; }
+    .sub { font-size: 18px; color: #555; max-width: 540px; }
+    .card { background: #fff; border: 1px solid #e6e8ef; border-radius: 16px;
+      padding: 24px; margin-top: 28px; box-shadow: 0 8px 28px rgba(0,0,0,.05); }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
+    .switch { display: flex; gap: 10px; flex-wrap: wrap; }
+    .switch button { border: 1px solid #d8dbe8; background: #fff; border-radius: 10px;
+      padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 500; }
+    .switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    code { background: #1a1a2e; color: #e9ecff; padding: 14px 16px; border-radius: 10px;
+      display: block; font-size: 13px; overflow-x: auto; white-space: pre; }
+    .hint { font-size: 14px; color: #777; margin-top: 28px; }
+    .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .feat div { font-size: 14px; color: #444; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">FAQ GENIE</span>
+    <h1>An AI that answers your customers' FAQs — automatically.</h1>
+    <p class="sub">
+      Drop in your FAQ, paste one line of code on your site, and customers get
+      instant, on-brand answers 24/7. Built for apps, creators, and services.
+    </p>
+
+    <div class="card">
+      <h2>Try it live →</h2>
+      <p style="margin-top:0;color:#666;font-size:14px">
+        Pick a demo business, then tap the 💬 bubble in the bottom-right corner.
+      </p>
+      <div class="switch" id="switch">
+        <button data-id="acme_app" class="active">📱 Acme App (a SaaS)</button>
+        <button data-id="creator">🎬 Nova Creates (a YouTuber)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Add it to any website</h2>
+      <code id="snippet"></code>
+      <div class="feat">
+        <div>✅ Works offline (keyword retrieval) — no API key needed to start</div>
+        <div>✅ Add an LLM key for natural AI answers</div>
+        <div>✅ Grounded in your FAQ — never makes up prices or policies</div>
+        <div>✅ Multi-tenant — one server, many businesses</div>
+      </div>
+    </div>
+
+    <p class="hint">
+      This page itself is served by FAQ Genie. The widget below is the exact same
+      code a business would embed.
+    </p>
+  </div>
+
+  <script>
+    const origin = window.location.origin;
+    const snippet = document.getElementById("snippet");
+    const buttons = document.querySelectorAll("#switch button");
+    let current = "acme_app";
+
+    function renderSnippet() {
+      snippet.textContent =
+        `<script src="${origin}/widget.js"\n` +
+        `        data-business="${current}"\n` +
+        `        data-api="${origin}"><\/script>`;
+    }
+
+    function mountWidget(id) {
+      // Remove any existing widget + script, then re-inject for the new business.
+      document.querySelectorAll(".faqg-bubble, .faqg-panel, #faqg-loader").forEach(n => n.remove());
+      const s = document.createElement("script");
+      s.id = "faqg-loader";
+      s.src = `${origin}/widget.js`;
+      s.setAttribute("data-business", id);
+      s.setAttribute("data-api", origin);
+      document.body.appendChild(s);
+    }
+
+    buttons.forEach(btn => btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      current = btn.dataset.id;
+      renderSnippet();
+      mountWidget(current);
+    }));
+
+    renderSnippet();
+    mountWidget(current);
+  </script>
+</body>
+</html>

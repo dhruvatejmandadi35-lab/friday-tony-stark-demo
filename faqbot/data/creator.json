@@ -1,0 +1,36 @@
+{
+  "business": "Nova Creates",
+  "greeting": "Yo! I'm Nova's bot 🎬 Ask me about the channel, merch, or collabs.",
+  "faqs": [
+    {
+      "question": "How often do you upload?",
+      "answer": "New videos drop every Tuesday and Friday at 5pm ET. Hit the bell so you never miss one!",
+      "tags": ["upload", "schedule", "videos", "when", "frequency", "new"]
+    },
+    {
+      "question": "What gear / camera do you use?",
+      "answer": "Main camera is a Sony A7 IV, the mic is a Shure SM7B, and editing is all done in DaVinci Resolve. Full gear list is linked in every video description.",
+      "tags": ["gear", "camera", "equipment", "setup", "mic", "editing", "software"]
+    },
+    {
+      "question": "How can I sponsor or collaborate?",
+      "answer": "For sponsorships and collabs, email business@novacreates.com with your brand and budget. I read every message personally.",
+      "tags": ["sponsor", "collab", "business", "partnership", "brand", "advertise"]
+    },
+    {
+      "question": "Where can I buy your merch?",
+      "answer": "Grab the latest drops at shop.novacreates.com. Members get 15% off with the code in the community tab.",
+      "tags": ["merch", "shop", "store", "buy", "clothing", "discount"]
+    },
+    {
+      "question": "How do I join the membership / Patreon?",
+      "answer": "Tap Join on the channel page or head to patreon.com/novacreates. Members get early access, behind-the-scenes content, and a private Discord.",
+      "tags": ["membership", "patreon", "join", "perks", "discord", "members"]
+    },
+    {
+      "question": "Can you give me feedback on my content?",
+      "answer": "I do monthly portfolio reviews for members in the Discord! Drop your work in the #feedback channel and I'll get to as many as I can.",
+      "tags": ["feedback", "review", "advice", "help", "content", "portfolio"]
+    }
+  ]
+}
